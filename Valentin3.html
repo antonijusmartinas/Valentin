@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💘</title>
+  <style>
+    body {
+      background: #ffb3c6;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 8vw;
+      margin-top: 40px;
+    }
+
+    img {
+      width: 40vw;
+      max-width: 400px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 20px 40px;
+      font-size: 2em;
+      cursor: pointer;
+      position: absolute;
+      border-radius: 15px;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      left: 35%;
+      bottom: 15%;
+    }
+
+    #no {
+      background-color: white;
+      color: black;
+      border: 3px solid #333;
+      left: 55%;
+      bottom: 15%;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="texto">¿Quieres ser mi Valentín? 💕</h1>
+
+  <img
+    id="gif"
+    src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+    alt="gif romántico"
+  >
+
+  <button class="btn" id="yes" onclick="aceptar()">Sí 💖</button>
+  <button class="btn" id="no">No 💔</button>
+
+  <script>
+  const noBtn = document.getElementById("no");
+  const gif = document.getElementById("gif");
+
+  const gifsTristes = [
+    "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif",
+    "https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif",
+    "https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif",
+    "https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif",
+    "https://media.giphy.com/media/3o6wrvdHFbwBrUFenu/giphy.gif",
+    "https://media.giphy.com/media/6v2UJRyFAsTXgvJrin/giphy.gif",
+    "https://media.giphy.com/media/26ufcVAp3AiJJsrIs/giphy.gif",
+    "https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif",
+    "https://media.giphy.com/media/1BXa2alBjrCXC/giphy.gif"
+  ];
+
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 150);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    const randomGif =
+      gifsTristes[Math.floor(Math.random() * gifsTristes.length)];
+    gif.src = randomGif;
+  });
+
+    function aceptar() {
+      document.body.innerHTML = `
+        <h1 style="font-size:7vw; margin-top:15vh;">
+          VAMOOOOOSSSS 💘🔥
+        </h1>
+        <img
+          src="https://i.pinimg.com/originals/89/d1/f7/89d1f7418b2d366b053e91cf914b87ff.gif"
+          style="width:50vw; max-width:500px;"
+        >
+      `;
+    }
+  </script>
+
+</body>
+</html>
